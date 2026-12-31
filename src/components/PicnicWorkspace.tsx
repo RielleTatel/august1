@@ -31,6 +31,7 @@ import { FocusCardModal } from "@/components/FocusCardModal";
 import { AddMemoryModal } from "@/components/AddMemoryModal";
 import { ExportBackupModal } from "@/components/ExportBackupModal";
 import { PinGateModal } from "@/components/PinGateModal";
+import { NewYearFireworks } from "@/components/NewYearFireworks";
 
 export function PicnicWorkspace() {
   const [mode, setMode] = useState<BackendMode>("demo");
@@ -334,24 +335,34 @@ export function PicnicWorkspace() {
 
   const focusedMemory =
     memories.find((m) => m.id === focusedMemoryId) ?? null;
+  const isNight = activePhase === "evening";
 
   return (
     <div
       data-lighting={activePhase}
       className="switzerland-scene relative flex min-h-dvh flex-col overflow-x-hidden"
     >
-      {/* Full-bleed Switzerland Alpine Meadow backdrop with gentle blur when basket is open */}
+      {/* Daytime storybook Switzerland meadow */}
       <div
         aria-hidden="true"
         className={`switzerland-photo fixed inset-0 z-0 ${
           isOpen ? "scale-[1.03] blur-[3px]" : "scale-100 blur-0"
-        }`}
+        } ${isNight ? "opacity-0" : "opacity-100"}`}
+      />
+      {/* Nighttime New Year's Eve storybook Switzerland meadow */}
+      <div
+        aria-hidden="true"
+        className={`switzerland-photo-night fixed inset-0 z-0 ${
+          isOpen ? "scale-[1.03] blur-[3px]" : "scale-100 blur-0"
+        } ${isNight ? "opacity-100" : "opacity-0"}`}
       />
       <div
         aria-hidden="true"
-        className="switzerland-atmosphere pointer-events-none fixed inset-0 z-0"
+        className="switzerland-atmosphere pointer-events-none fixed inset-0 z-[1]"
       />
-      <div className="meadow-vignette fixed inset-0 z-0" />
+      {/* Gentle romantic animated New Year's fireworks over the night Alps */}
+      <NewYearFireworks active={isNight} dimmed={isOpen} />
+      <div className="meadow-vignette fixed inset-0 z-[3]" />
 
       <header className="relative z-20 mx-auto flex w-full max-w-[1040px] flex-wrap items-center justify-between gap-2 px-4 pt-4 sm:px-6 sm:pt-5">
         <button
@@ -386,7 +397,11 @@ export function PicnicWorkspace() {
             }}
             title="Export all photos and notes"
           >
-            <Download className="h-3.5 w-3.5 text-[#8c542b]" />
+            <Download
+              className={`h-3.5 w-3.5 ${
+                isNight ? "text-[#f2c886]" : "text-[#8c542b]"
+              }`}
+            />
             <span className="hidden sm:inline">Export</span>
           </button>
 
@@ -427,6 +442,7 @@ export function PicnicWorkspace() {
       <main className="relative z-10 flex flex-1 flex-col py-2 sm:py-4">
         <PicnicBox3D
           isOpen={isOpen}
+          isNight={isNight}
           onToggleOpen={() => setIsOpen((v) => !v)}
           box={box}
           memories={memories}

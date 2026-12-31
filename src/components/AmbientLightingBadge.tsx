@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { Sun, Sunrise, Sunset, Moon, Clock } from "lucide-react";
+import { Sun, Sunrise, Sunset, Sparkles, Clock } from "lucide-react";
 import { LIGHTING_PROFILES } from "@/lib/lighting";
 import type { LightingOverride, LightingPhase } from "@/types/picnic";
 
@@ -16,7 +16,7 @@ const PHASE_ICON: Record<LightingPhase, typeof Sun> = {
   morning: Sunrise,
   afternoon: Sun,
   golden: Sunset,
-  evening: Moon,
+  evening: Sparkles,
 };
 
 const OPTIONS: { value: LightingOverride; label: string }[] = [
@@ -24,7 +24,7 @@ const OPTIONS: { value: LightingOverride; label: string }[] = [
   { value: "morning", label: "Alpine morning" },
   { value: "afternoon", label: "Sunlit afternoon" },
   { value: "golden", label: "Alpenglow" },
-  { value: "evening", label: "Twilight evening" },
+  { value: "evening", label: "New Year's night" },
 ];
 
 export function AmbientLightingBadge({
@@ -62,7 +62,11 @@ export function AmbientLightingBadge({
         }}
         title="Lawn lighting shifts with your local clock. Tap to preview."
       >
-        <Icon className="h-3.5 w-3.5 shrink-0 text-[#a56632]" />
+        <Icon
+          className={`h-3.5 w-3.5 shrink-0 ${
+            activePhase === "evening" ? "text-[#f5cf84]" : "text-[#a56632]"
+          }`}
+        />
         <span className="hidden sm:inline">{profile.label}</span>
         <span className="tabular-nums opacity-80">{clockText}</span>
       </button>

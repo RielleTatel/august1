@@ -28,8 +28,8 @@ export const LIGHTING_PROFILES: Record<LightingPhase, LightingProfile> = {
   },
   evening: {
     phase: "evening",
-    label: "Twilight evening",
-    description: "Cozy lantern glow over the evening meadow",
+    label: "New Year's night",
+    description: "Starry Swiss Alps with New Year's fireworks",
     isDark: true,
   },
 };
@@ -37,7 +37,7 @@ export const LIGHTING_PROFILES: Record<LightingPhase, LightingProfile> = {
 export function getLightingPhaseForHour(hour: number): LightingPhase {
   if (hour >= 5 && hour < 12) return "morning";
   if (hour >= 12 && hour < 17) return "afternoon";
-  if (hour >= 17 && hour < 20) return "golden";
+  if (hour >= 17 && hour < 19) return "golden";
   return "evening";
 }
 

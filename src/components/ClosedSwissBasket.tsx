@@ -3,11 +3,13 @@
 interface ClosedSwissBasketProps {
   onOpen: () => void;
   summaryText: string;
+  isNight?: boolean;
 }
 
 export function ClosedSwissBasket({
   onOpen,
   summaryText,
+  isNight = false,
 }: ClosedSwissBasketProps) {
   return (
     <div className="flex flex-col items-center">
@@ -19,7 +21,11 @@ export function ClosedSwissBasket({
       >
         <svg
           viewBox="0 0 540 430"
-          className="h-auto w-full overflow-visible drop-shadow-[0_26px_34px_rgba(24,18,8,0.48)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1.5 group-hover:scale-[1.015]"
+          className={`h-auto w-full overflow-visible transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1.5 group-hover:scale-[1.015] ${
+            isNight
+              ? "brightness-[0.9] contrast-[1.04] drop-shadow-[0_24px_34px_rgba(6,10,20,0.72)]"
+              : "drop-shadow-[0_26px_34px_rgba(24,18,8,0.48)]"
+          }`}
         >
           <defs>
             {/* Horizontal woven willow rib pattern for the hamper body */}

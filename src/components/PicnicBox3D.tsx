@@ -9,6 +9,7 @@ import { ClosedSwissBasket } from "@/components/ClosedSwissBasket";
 
 interface PicnicBox3DProps {
   isOpen: boolean;
+  isNight?: boolean;
   onToggleOpen: () => void;
   box: Box;
   memories: Memory[];
@@ -39,6 +40,7 @@ function LeatherBuckle({ position }: { position: "top" | "bottom" }) {
 
 export function PicnicBox3D({
   isOpen,
+  isNight = false,
   onToggleOpen,
   box,
   memories,
@@ -77,7 +79,11 @@ export function PicnicBox3D({
   if (!isOpen) {
     return (
       <div className="mx-auto flex w-full max-w-[960px] flex-1 flex-col items-center justify-end px-4 pb-6 pt-12 sm:items-start sm:pl-14 sm:pb-10 lg:pl-20">
-        <ClosedSwissBasket onOpen={onToggleOpen} summaryText={summaryText} />
+        <ClosedSwissBasket
+          onOpen={onToggleOpen}
+          summaryText={summaryText}
+          isNight={isNight}
+        />
       </div>
     );
   }
