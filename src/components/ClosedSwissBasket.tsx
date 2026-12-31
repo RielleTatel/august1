@@ -176,12 +176,12 @@ export function ClosedSwissBasket({
 
             <ellipse cx="270" cy="382" rx="200" ry="26" fill="url(#blanketContactShadow)" />
 
-            {/* Tall arched twisted-willow handle */}
+            {/* Tall arched twisted-willow handle with crisp 2D cartoon ink outline */}
             <path
-              d="M 134 214 C 132 34, 376 26, 392 204"
+              d="M 134 212 C 132 30, 376 22, 392 202"
               fill="none"
-              stroke="#5a2e12"
-              strokeWidth="28"
+              stroke="#432310"
+              strokeWidth="31"
               strokeLinecap="round"
             />
             <path
@@ -194,8 +194,8 @@ export function ClosedSwissBasket({
             <path
               d="M 134 206 C 132 32, 376 24, 392 198"
               fill="none"
-              stroke="#6e3a18"
-              strokeOpacity="0.52"
+              stroke="#5c2f12"
+              strokeOpacity="0.62"
               strokeWidth="19"
               strokeDasharray="4 8"
               strokeLinecap="butt"
@@ -203,8 +203,8 @@ export function ClosedSwissBasket({
             <path
               d="M 136 202 C 136 36, 372 28, 389 194"
               fill="none"
-              stroke="#f7d69e"
-              strokeOpacity="0.5"
+              stroke="#fae0ad"
+              strokeOpacity="0.62"
               strokeWidth="5"
               strokeDasharray="6 8"
               strokeLinecap="round"
@@ -214,8 +214,6 @@ export function ClosedSwissBasket({
             <path
               d="M 78 228 L 462 228 L 434 366 Q 430 382 404 384 L 136 384 Q 110 382 106 366 Z"
               fill="url(#swissWillowBody)"
-              stroke="#6c3a18"
-              strokeWidth="2.5"
             />
             <path
               d="M 78 228 L 462 228 L 434 366 Q 430 382 404 384 L 136 384 Q 110 382 106 366 Z"
@@ -225,6 +223,13 @@ export function ClosedSwissBasket({
               d="M 78 228 L 462 228 L 434 366 Q 430 382 404 384 L 136 384 Q 110 382 106 366 Z"
               fill="url(#bodyUnderLidShadow)"
             />
+            <path
+              d="M 78 228 L 462 228 L 434 366 Q 430 382 404 384 L 136 384 Q 110 382 106 366 Z"
+              fill="none"
+              stroke="#432310"
+              strokeWidth="4.5"
+              strokeLinejoin="round"
+            />
             <rect
               x="74"
               y="220"
@@ -232,8 +237,8 @@ export function ClosedSwissBasket({
               height="16"
               rx="8"
               fill="url(#rimRollGrad)"
-              stroke="#6b3917"
-              strokeWidth="1.5"
+              stroke="#432310"
+              strokeWidth="3.8"
             />
             <line
               x1="84"
@@ -241,8 +246,8 @@ export function ClosedSwissBasket({
               x2="456"
               y2="226"
               stroke="#fae0b2"
-              strokeOpacity="0.52"
-              strokeWidth="2"
+              strokeOpacity="0.58"
+              strokeWidth="2.2"
               strokeDasharray="10 6"
               strokeLinecap="round"
             />
@@ -251,12 +256,17 @@ export function ClosedSwissBasket({
             <path
               d="M 108 178 Q 270 166 432 178 L 474 206 Q 478 214 468 216 L 72 216 Q 62 214 66 206 Z"
               fill="url(#swissWillowLid)"
-              stroke="#76421d"
-              strokeWidth="2"
             />
             <path
               d="M 108 178 Q 270 166 432 178 L 474 206 Q 478 214 468 216 L 72 216 Q 62 214 66 206 Z"
               fill="url(#lidSunSheen)"
+            />
+            <path
+              d="M 108 178 Q 270 166 432 178 L 474 206 Q 478 214 468 216 L 72 216 Q 62 214 66 206 Z"
+              fill="none"
+              stroke="#432310"
+              strokeWidth="4.5"
+              strokeLinejoin="round"
             />
             <rect
               x="64"
@@ -265,8 +275,8 @@ export function ClosedSwissBasket({
               height="18"
               rx="9"
               fill="url(#rimRollGrad)"
-              stroke="#673615"
-              strokeWidth="1.8"
+              stroke="#432310"
+              strokeWidth="4"
             />
             <line
               x1="76"
@@ -274,49 +284,57 @@ export function ClosedSwissBasket({
               x2="464"
               y2="211"
               stroke="#fbe0b0"
-              strokeOpacity="0.65"
+              strokeOpacity="0.68"
               strokeWidth="2.5"
               strokeDasharray="12 7"
               strokeLinecap="round"
             />
 
             {/* Wrapped rattan handle collars */}
-            <rect x="114" y="188" width="38" height="24" rx="7" fill="#b4753d" stroke="#5d3012" strokeWidth="1.8" />
-            <line x1="116" y1="194" x2="150" y2="194" stroke="#f0c78b" strokeWidth="2.2" />
-            <line x1="116" y1="200" x2="150" y2="200" stroke="#5c2f12" strokeWidth="1.6" />
-            <line x1="116" y1="206" x2="150" y2="206" stroke="#e4b374" strokeWidth="2" />
+            <rect x="114" y="188" width="38" height="24" rx="7" fill="#b4753d" stroke="#432310" strokeWidth="3.5" />
+            <line x1="118" y1="194" x2="148" y2="194" stroke="#f0c78b" strokeWidth="2.2" />
+            <line x1="118" y1="200" x2="148" y2="200" stroke="#4a240d" strokeWidth="1.8" />
+            <line x1="118" y1="206" x2="148" y2="206" stroke="#e4b374" strokeWidth="2" />
 
-            <rect x="374" y="184" width="36" height="22" rx="7" fill="#9c5f2e" stroke="#54290f" strokeWidth="1.8" />
-            <line x1="376" y1="190" x2="408" y2="190" stroke="#ddb074" strokeWidth="2" />
-            <line x1="376" y1="196" x2="408" y2="196" stroke="#54290f" strokeWidth="1.5" />
-            <line x1="376" y1="202" x2="408" y2="202" stroke="#cc9557" strokeWidth="1.8" />
+            <rect x="374" y="184" width="36" height="22" rx="7" fill="#9c5f2e" stroke="#432310" strokeWidth="3.5" />
+            <line x1="378" y1="190" x2="406" y2="190" stroke="#ddb074" strokeWidth="2" />
+            <line x1="378" y1="196" x2="406" y2="196" stroke="#4a240d" strokeWidth="1.8" />
+            <line x1="378" y1="202" x2="406" y2="202" stroke="#cc9557" strokeWidth="1.8" />
 
             {/* Saddle-leather strap & brass buckle */}
             <g filter="url(#strapDropShadow)">
               <path
                 d="M 276 172 C 304 178, 326 190, 336 206 L 368 206 C 356 188, 332 175, 302 171 Z"
                 fill="url(#leatherStrapGrad)"
+                stroke="#3a1b0a"
+                strokeWidth="3.2"
+                strokeLinejoin="round"
               />
               <path
                 d="M 334 204 L 370 204 L 365 352 Q 364 370 347 372 Q 331 370 330 352 Z"
                 fill="url(#leatherStrapGrad)"
                 stroke="#3a1b0a"
-                strokeWidth="1.5"
+                strokeWidth="3.6"
+                strokeLinejoin="round"
               />
               <path
                 d="M 339 210 L 335 350 Q 335 364 347 366 Q 360 364 360 350 L 365 210"
                 fill="none"
-                stroke="#d9b086"
-                strokeOpacity="0.45"
-                strokeWidth="1.2"
+                stroke="#e0ba92"
+                strokeOpacity="0.52"
+                strokeWidth="1.4"
                 strokeDasharray="3.5 3.5"
               />
-              <rect x="331" y="286" width="38" height="10" rx="3" fill="#592c14" stroke="#381909" strokeWidth="1.2" />
-              <rect x="328" y="240" width="44" height="40" rx="7" fill="none" stroke="url(#brassBuckleGrad)" strokeWidth="7" />
-              <line x1="331" y1="259" x2="369" y2="259" stroke="#b08232" strokeWidth="4" />
-              <line x1="350" y1="259" x2="350" y2="241" stroke="#f6df9e" strokeWidth="4" strokeLinecap="round" />
-              <circle cx="348" cy="316" r="2.6" fill="#2c1205" />
-              <circle cx="348" cy="336" r="2.6" fill="#2c1205" />
+              <rect x="331" y="286" width="38" height="10" rx="3" fill="#592c14" stroke="#381909" strokeWidth="2.8" />
+              {/* Bold cartoon ink backing for brass buckle */}
+              <rect x="328" y="240" width="44" height="40" rx="7" fill="none" stroke="#3f1f0c" strokeWidth="11.5" />
+              <rect x="328" y="240" width="44" height="40" rx="7" fill="none" stroke="url(#brassBuckleGrad)" strokeWidth="6.5" />
+              <line x1="331" y1="259" x2="369" y2="259" stroke="#3f1f0c" strokeWidth="6.5" />
+              <line x1="331" y1="259" x2="369" y2="259" stroke="#c8973d" strokeWidth="3.5" />
+              <line x1="350" y1="259" x2="350" y2="241" stroke="#3f1f0c" strokeWidth="6.5" strokeLinecap="round" />
+              <line x1="350" y1="259" x2="350" y2="241" stroke="#fae5a6" strokeWidth="3.6" strokeLinecap="round" />
+              <circle cx="348" cy="316" r="2.8" fill="#2c1205" />
+              <circle cx="348" cy="336" r="2.8" fill="#2c1205" />
             </g>
           </svg>
         </button>
