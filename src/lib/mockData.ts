@@ -1,6 +1,6 @@
 import type { Box, Memory } from "@/types/picnic";
 
-export const DEMO_PIN = "0801";
+export const DEMO_PIN = "0426";
 export const DEMO_BOX_ID = "demo-box-0801";
 
 function daysFromNowIso(days: number): string {
