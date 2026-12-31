@@ -49,7 +49,7 @@ export function PicnicWorkspace() {
   const [isOpen, setIsOpen] = useState(false);
 
   const [lightingOverride, setLightingOverride] =
-    useState<LightingOverride>("auto");
+    useState<LightingOverride>("evening");
   const [nowDate, setNowDate] = useState<Date | null>(null);
 
   const [focusedMemoryId, setFocusedMemoryId] = useState<string | null>(null);
