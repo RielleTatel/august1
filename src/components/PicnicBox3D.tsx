@@ -75,10 +75,10 @@ export function PicnicBox3D({
           visibleMemories.length === 1 ? "memory" : "memories"
         }`;
 
-  // CLOSED STATE: Front-3/4 sculpted Swiss wicker hamper resting directly on the red gingham blanket
+  // CLOSED STATE: Sculpted Swiss wicker hamper + pink carnation bouquet + white duck plushie on the blanket
   if (!isOpen) {
     return (
-      <div className="mx-auto flex w-full max-w-[960px] flex-1 flex-col items-center justify-end px-4 pb-6 pt-12 sm:items-start sm:pl-14 sm:pb-10 lg:pl-20">
+      <div className="mx-auto flex w-full max-w-[1040px] flex-1 flex-col items-center justify-end px-3 pb-6 pt-10 sm:px-6 sm:pb-10">
         <ClosedSwissBasket
           onOpen={onToggleOpen}
           summaryText={summaryText}
