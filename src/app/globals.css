@@ -1,0 +1,367 @@
+@import "tailwindcss";
+
+:root {
+  --font-display: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-hand: "Caveat", "Bradley Hand", cursive;
+}
+
+@theme inline {
+  --font-display: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-hand: "Caveat", "Bradley Hand", cursive;
+}
+
+/* ==========================================================================
+   Switzerland Alpine Meadow & Time-of-Day Atmospheric Lighting
+   ========================================================================== */
+
+:root,
+[data-lighting="morning"] {
+  --lawn-base: #3f6a34;
+  --lawn-ink: #fbf7ee;
+  --lawn-muted: rgba(251, 247, 238, 0.88);
+  --alpine-filter: brightness(1.03) saturate(0.95) contrast(0.98);
+  --alpine-overlay: linear-gradient(
+    180deg,
+    rgba(220, 238, 255, 0.22) 0%,
+    rgba(255, 244, 218, 0.1) 48%,
+    rgba(24, 42, 18, 0.24) 100%
+  );
+  --basket-ground-shadow: 0 34px 52px -12px rgba(20, 32, 12, 0.62),
+    0 14px 24px -8px rgba(20, 32, 12, 0.45);
+  --linen-surface: #fbf7ee;
+  --pill-bg: rgba(251, 247, 238, 0.9);
+  --pill-border: rgba(40, 27, 18, 0.16);
+  --pill-ink: #281b12;
+  --dusk-vignette: linear-gradient(
+    180deg,
+    rgba(16, 28, 18, 0.28) 0%,
+    transparent 24%,
+    transparent 78%,
+    rgba(16, 26, 12, 0.34) 100%
+  );
+}
+
+[data-lighting="afternoon"] {
+  --lawn-base: #46722c;
+  --lawn-ink: #fbf7ee;
+  --lawn-muted: rgba(251, 247, 238, 0.9);
+  --alpine-filter: brightness(1.04) saturate(1.04) contrast(1.01);
+  --alpine-overlay: linear-gradient(
+    180deg,
+    rgba(255, 250, 234, 0.08) 0%,
+    transparent 48%,
+    rgba(18, 30, 12, 0.22) 100%
+  );
+  --basket-ground-shadow: 0 32px 50px -10px rgba(22, 34, 10, 0.62),
+    0 14px 22px -6px rgba(22, 34, 10, 0.44);
+  --linen-surface: #fcf8f0;
+  --pill-bg: rgba(252, 248, 240, 0.92);
+  --pill-border: rgba(40, 27, 18, 0.15);
+  --pill-ink: #281b12;
+  --dusk-vignette: linear-gradient(
+    180deg,
+    rgba(18, 28, 16, 0.24) 0%,
+    transparent 22%,
+    transparent 78%,
+    rgba(18, 26, 10, 0.3) 100%
+  );
+}
+
+[data-lighting="golden"] {
+  --lawn-base: #525e24;
+  --lawn-ink: #fcf5e6;
+  --lawn-muted: rgba(252, 245, 230, 0.9);
+  --alpine-filter: brightness(0.95) saturate(1.16) sepia(0.18);
+  --alpine-overlay: radial-gradient(
+      ellipse 80% 62% at 85% 18%,
+      rgba(255, 178, 86, 0.34) 0%,
+      rgba(240, 152, 72, 0.14) 50%,
+      transparent 78%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(64, 34, 12, 0.2) 0%,
+      transparent 30%,
+      rgba(36, 20, 6, 0.36) 100%
+    );
+  --basket-ground-shadow: -12px 34px 56px -10px rgba(32, 20, 6, 0.68),
+    -4px 14px 24px -6px rgba(32, 20, 6, 0.48);
+  --linen-surface: #faf2e3;
+  --pill-bg: rgba(250, 242, 227, 0.9);
+  --pill-border: rgba(52, 32, 14, 0.2);
+  --pill-ink: #281b12;
+  --dusk-vignette: radial-gradient(
+    ellipse 96% 90% at 50% 48%,
+    transparent 48%,
+    rgba(32, 18, 6, 0.32) 100%
+  );
+}
+
+[data-lighting="evening"] {
+  --lawn-base: #15221b;
+  --lawn-ink: #f7efe0;
+  --lawn-muted: rgba(247, 239, 224, 0.85);
+  --alpine-filter: brightness(0.42) saturate(0.75) contrast(1.08) hue-rotate(-8deg);
+  --alpine-overlay: radial-gradient(
+      ellipse 60% 54% at 50% 62%,
+      rgba(255, 198, 118, 0.28) 0%,
+      rgba(218, 142, 68, 0.12) 44%,
+      transparent 74%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(12, 20, 34, 0.52) 0%,
+      rgba(12, 22, 18, 0.28) 55%,
+      rgba(8, 14, 10, 0.56) 100%
+    );
+  --basket-ground-shadow: 0 40px 76px -10px rgba(4, 10, 4, 0.84),
+    0 0 72px -10px rgba(255, 196, 114, 0.26);
+  --linen-surface: #f5ecdc;
+  --pill-bg: rgba(248, 240, 226, 0.18);
+  --pill-border: rgba(248, 240, 226, 0.32);
+  --pill-ink: #fbf5e8;
+  --dusk-vignette: radial-gradient(
+    ellipse 90% 85% at 50% 54%,
+    transparent 38%,
+    rgba(6, 10, 14, 0.58) 100%
+  );
+}
+
+html,
+body {
+  min-height: 100%;
+  font-family: var(--font-sans);
+  background-color: var(--lawn-base);
+  color: var(--lawn-ink);
+  transition: background-color 650ms ease, color 450ms ease;
+  overflow-x: hidden;
+}
+
+/* Full-bleed Switzerland Alpine Meadow backdrop with live time-of-day grading */
+.switzerland-scene {
+  background-color: var(--lawn-base);
+  color: var(--lawn-ink);
+}
+
+.switzerland-photo {
+  background-image: url("/bg/switzerland-meadow.jpg");
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  filter: var(--alpine-filter);
+  transition: filter 700ms ease, transform 700ms ease;
+}
+
+.switzerland-atmosphere {
+  background-image: var(--alpine-overlay);
+  transition: opacity 700ms ease;
+}
+
+.meadow-vignette {
+  background-image: var(--dusk-vignette);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Woven Willow / Rattan & 3D Hollow Gingham Picnic Hamper Textures
+   ========================================================================== */
+
+.wicker-braid-rim {
+  background-color: #c58a52;
+  background-image: repeating-linear-gradient(
+      56deg,
+      rgba(246, 214, 168, 0.44) 0px,
+      rgba(246, 214, 168, 0.44) 4px,
+      rgba(128, 70, 32, 0.42) 4px,
+      rgba(128, 70, 32, 0.42) 8px
+    ),
+    linear-gradient(165deg, #e5b780 0%, #be7f49 48%, #8f5228 100%);
+  box-shadow: inset 0 2px 3px rgba(255, 236, 200, 0.55),
+    inset 0 -3px 5px rgba(72, 36, 12, 0.45);
+}
+
+/* Natural beige-and-cream gingham basket cloth lining */
+.gingham-beige-lining {
+  background-color: #f4ead9;
+  background-image: repeating-linear-gradient(
+      0deg,
+      rgba(176, 138, 98, 0.34) 0px,
+      rgba(176, 138, 98, 0.34) 15px,
+      transparent 15px,
+      transparent 30px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(176, 138, 98, 0.34) 0px,
+      rgba(176, 138, 98, 0.34) 15px,
+      transparent 15px,
+      transparent 30px
+    );
+}
+
+/* Chunky 3D rolled woven willow hamper wall & lip */
+.wicker-hamper-shell {
+  background-color: #9e6032;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22' viewBox='0 0 44 22'%3E%3Crect width='44' height='22' fill='%23542a10'/%3E%3Crect x='1' y='1' width='20' height='9' rx='4.5' fill='%23c4854d'/%3E%3Crect x='2' y='1.5' width='18' height='3' rx='1.5' fill='%23ebc088' fill-opacity='0.78'/%3E%3Crect x='23' y='12' width='20' height='9' rx='4.5' fill='%23ba7a43'/%3E%3Crect x='24' y='12.5' width='18' height='3' rx='1.5' fill='%23e5b77e' fill-opacity='0.72'/%3E%3Crect x='23' y='1' width='20' height='9' rx='4.5' fill='%239b5d31'/%3E%3Crect x='24' y='1.5' width='18' height='2.6' rx='1.3' fill='%23cf945d' fill-opacity='0.55'/%3E%3Crect x='1' y='12' width='20' height='9' rx='4.5' fill='%2393552b'/%3E%3Crect x='2' y='12.5' width='18' height='2.6' rx='1.3' fill='%23c88d57' fill-opacity='0.5'/%3E%3C/svg%3E");
+  background-size: 36px 18px;
+  box-shadow: inset 0 3px 5px rgba(255, 232, 194, 0.52),
+    inset 0 -5px 10px rgba(48, 22, 6, 0.62),
+    0 12px 0 -2px #6b3b1b,
+    0 18px 0 -5px #49250e,
+    var(--basket-ground-shadow);
+}
+
+/* Perspective-foreshortened 3D inner basket walls */
+.hamper-wall-top {
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--wall-depth)) 100%, var(--wall-depth) 100%);
+  background-size: 28px 18px;
+}
+
+.hamper-wall-bottom {
+  clip-path: polygon(var(--wall-depth) 0, calc(100% - var(--wall-depth)) 0, 100% 100%, 0 100%);
+  background-size: 28px 18px;
+}
+
+.hamper-wall-left {
+  clip-path: polygon(0 0, 100% var(--wall-depth), 100% calc(100% - var(--wall-depth)), 0 100%);
+  background-size: 18px 28px;
+}
+
+.hamper-wall-right {
+  clip-path: polygon(0 var(--wall-depth), 100% 0, 100% 100%, 0 calc(100% - var(--wall-depth)));
+  background-size: 18px 28px;
+}
+
+/* Rumpled, 3D-creased red-and-cream gingham picnic cloth */
+.gingham-red-napkin {
+  background-color: #f6ede0;
+  background-image: linear-gradient(
+      116deg,
+      rgba(52, 20, 10, 0.22) 0%,
+      rgba(255, 250, 240, 0.22) 14%,
+      rgba(68, 26, 12, 0.16) 28%,
+      rgba(255, 248, 236, 0.25) 45%,
+      rgba(62, 24, 10, 0.18) 64%,
+      rgba(255, 249, 238, 0.2) 82%,
+      rgba(48, 18, 8, 0.24) 100%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(184, 62, 44, 0.44) 0px,
+      rgba(184, 62, 44, 0.44) 12px,
+      transparent 12px,
+      transparent 24px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(184, 62, 44, 0.44) 0px,
+      rgba(184, 62, 44, 0.44) 12px,
+      transparent 12px,
+      transparent 24px
+    );
+  box-shadow: 0 10px 22px rgba(42, 20, 8, 0.26),
+    inset 0 2px 6px rgba(255, 244, 228, 0.42),
+    inset 0 -4px 10px rgba(68, 26, 12, 0.24);
+}
+
+.hamper-floor-shadow {
+  box-shadow: inset 0 18px 26px -8px rgba(42, 22, 8, 0.42),
+    inset 0 -10px 18px -6px rgba(42, 22, 8, 0.22),
+    inset 14px 0 22px -10px rgba(42, 22, 8, 0.26),
+    inset -18px 0 26px -10px rgba(42, 22, 8, 0.34);
+}
+
+/* Dark saddle leather buckle straps */
+.leather-buckle-strap {
+  background: linear-gradient(
+    90deg,
+    #3d1d0c 0%,
+    #66361b 24%,
+    #7b4425 50%,
+    #5f3117 78%,
+    #38190a 100%
+  );
+  box-shadow: inset 0 1px 1px rgba(255, 220, 182, 0.32),
+    inset 0 -2px 3px rgba(24, 10, 3, 0.5),
+    0 8px 14px rgba(24, 12, 4, 0.48);
+}
+
+.brass-buckle-ring {
+  border: 2.5px solid #d4a65a;
+  box-shadow: inset 0 1px 1px rgba(255, 246, 214, 0.72),
+    0 2px 5px rgba(32, 16, 4, 0.45);
+}
+
+.polaroid-3d-item {
+  transform-style: preserve-3d;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 320ms ease;
+}
+
+.polaroid-3d-item:hover {
+  z-index: 35 !important;
+}
+
+.basket-stage {
+  perspective: 1450px;
+  perspective-origin: 50% 48%;
+}
+
+/* ==========================================================================
+   Polaroid 3D Flip Card & Paper Stock
+   ========================================================================== */
+
+.polaroid-scene {
+  perspective: 1100px;
+}
+
+.polaroid-flipper {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.polaroid-flipper[data-flipped="true"] {
+  transform: rotateY(180deg);
+}
+
+.polaroid-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.polaroid-back {
+  transform: rotateY(180deg);
+}
+
+.ruled-note-paper {
+  background-color: #fffdf7;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 25px,
+    rgba(162, 140, 112, 0.16) 25px,
+    rgba(162, 140, 112, 0.16) 26px
+  );
+}
+
+.washi-tape {
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(227, 198, 152, 0.76),
+    rgba(227, 198, 152, 0.76) 5px,
+    rgba(244, 227, 194, 0.68) 5px,
+    rgba(244, 227, 194, 0.68) 10px
+  );
+  box-shadow: 0 1px 2px rgba(74, 52, 28, 0.16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .polaroid-flipper,
+  .switzerland-photo {
+    transition-duration: 180ms;
+  }
+}

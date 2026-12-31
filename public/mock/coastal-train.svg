@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e59e6d"/>
+      <stop offset="48%" stop-color="#f5cba0"/>
+      <stop offset="100%" stop-color="#fae4c0"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6da4a4"/>
+      <stop offset="45%" stop-color="#487c82"/>
+      <stop offset="100%" stop-color="#355e68"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="0.62" cy="0.39" r="0.36">
+      <stop offset="0%" stop-color="#fff8dc" stop-opacity="0.95"/>
+      <stop offset="35%" stop-color="#ffd591" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#ffd591" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="woodFrame" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6e472d"/>
+      <stop offset="50%" stop-color="#583721"/>
+      <stop offset="100%" stop-color="#3f2515"/>
+    </linearGradient>
+    <filter id="filmGrain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.06"/>
+      </feComponentTransfer>
+    </filter>
+  </defs>
+
+  <!-- Golden hour coastal sky -->
+  <rect width="800" height="440" fill="url(#sky)"/>
+
+  <!-- Warm clouds -->
+  <g fill="#fff2da" opacity="0.48">
+    <ellipse cx="220" cy="185" rx="115" ry="22"/>
+    <ellipse cx="285" cy="176" rx="75" ry="18"/>
+    <ellipse cx="590" cy="218" rx="95" ry="16"/>
+  </g>
+
+  <!-- Setting sun -->
+  <circle cx="496" cy="312" r="48" fill="#fff6d6"/>
+  <rect width="800" height="800" fill="url(#sunGlow)"/>
+
+  <!-- Distant coastal headland -->
+  <path d="M0 378 Q125 316 250 342 Q355 362 430 398 L0 402 Z" fill="#8b7c74" opacity="0.72"/>
+  <path d="M0 398 Q115 352 248 378 Q320 394 378 408 L0 408 Z" fill="#68665c" opacity="0.8"/>
+
+  <!-- Shimmering turquoise-copper sea -->
+  <rect x="0" y="398" width="800" height="402" fill="url(#sea)"/>
+
+  <!-- Golden water sparkles -->
+  <g fill="#ffdf9e" opacity="0.78">
+    <rect x="442" y="416" width="112" height="5" rx="2.5"/>
+    <rect x="458" y="432" width="84" height="5" rx="2.5"/>
+    <rect x="424" y="452" width="136" height="6" rx="3" opacity="0.65"/>
+    <rect x="464" y="476" width="68" height="5" rx="2.5"/>
+    <rect x="412" y="502" width="144" height="7" rx="3.5" opacity="0.55"/>
+    <rect x="446" y="534" width="92" height="6" rx="3" opacity="0.48"/>
+    <rect x="470" y="566" width="54" height="5" rx="2.5" opacity="0.42"/>
+  </g>
+
+  <!-- Passing coastal powerline silhouette -->
+  <path d="M0 245 Q400 315 800 220" stroke="#423127" stroke-width="2.5" fill="none" opacity="0.45"/>
+  <path d="M0 278 Q400 348 800 255" stroke="#423127" stroke-width="2" fill="none" opacity="0.35"/>
+
+  <!-- Vintage wooden train window frame -->
+  <path
+    d="M0 0 H800 V800 H0 Z M86 112 C86 86 108 66 134 66 H666 C692 66 714 86 714 112 V616 C714 642 692 662 666 662 H134 C108 662 86 642 86 616 Z"
+    fill="url(#woodFrame)"
+    fill-rule="evenodd"
+  />
+  <!-- Inner brass window trim -->
+  <rect x="86" y="66" width="628" height="596" rx="46" fill="none" stroke="#b98a52" stroke-width="6" opacity="0.72"/>
+
+  <!-- Wooden windowsill ledge -->
+  <rect x="42" y="666" width="716" height="52" rx="12" fill="#7c5335" stroke="#4b2f1c" stroke-width="3"/>
+  <rect x="52" y="672" width="696" height="10" rx="5" fill="#c79563" opacity="0.42"/>
+
+  <!-- Two little paper train tickets resting on the wooden sill -->
+  <g transform="translate(185, 650) rotate(-6)">
+    <rect x="0" y="0" width="98" height="46" rx="5" fill="#f7ebd4" stroke="#b89d76" stroke-width="2"/>
+    <line x1="12" y1="18" x2="72" y2="18" stroke="#8c6d4d" stroke-width="3" stroke-linecap="round"/>
+    <line x1="12" y1="30" x2="54" y2="30" stroke="#b2926e" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="84" cy="23" r="6" fill="#583721"/>
+  </g>
+  <g transform="translate(264, 654) rotate(7)">
+    <rect x="0" y="0" width="98" height="46" rx="5" fill="#f3e2c4" stroke="#b4966e" stroke-width="2"/>
+    <line x1="12" y1="18" x2="68" y2="18" stroke="#8c6d4d" stroke-width="3" stroke-linecap="round"/>
+    <line x1="12" y1="30" x2="50" y2="30" stroke="#b2926e" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="84" cy="23" r="6" fill="#583721"/>
+  </g>
+
+  <!-- Subtle glass diagonal glint & analog film grain -->
+  <polygon points="150,66 260,66 130,662 86,662 86,440" fill="#fff7e2" opacity="0.09"/>
+  <rect width="800" height="800" filter="url(#filmGrain)"/>
+</svg>
