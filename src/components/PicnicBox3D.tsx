@@ -103,7 +103,7 @@ export function PicnicBox3D({
         {/* OPEN WOVEN WICKER LID WITH LID PINS */}
         <div className="relative z-30">
           <div className="wicker-hamper-shell rounded-t-[34px] rounded-b-[14px] p-[13px] sm:rounded-t-[40px] sm:p-[16px]">
-            <div className="gingham-beige-lining hamper-floor-shadow flex min-h-[228px] w-full flex-col justify-between overflow-hidden rounded-t-[22px] rounded-b-[8px] border-2 border-[#a87240]/60 px-3.5 py-2.5 sm:min-h-[248px] sm:rounded-t-[26px] sm:px-5 sm:py-3">
+            <div className="gingham-beige-lining hamper-floor-shadow flex min-h-[238px] w-full flex-col justify-between overflow-hidden rounded-t-[22px] rounded-b-[8px] border-2 border-[#a87240]/60 px-3.5 py-3 sm:min-h-[264px] sm:rounded-t-[26px] sm:px-5 sm:py-3.5">
               <div className="flex items-center justify-between gap-2">
                 <span className="rounded-full bg-[#fffdf8]/90 px-3 py-0.5 font-[family-name:var(--font-display)] text-sm italic text-[#5b432e] shadow-xs">
                   Pinned inside the lid
